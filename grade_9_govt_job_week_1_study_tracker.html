@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 9 Govt Job — Week 1 Study Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Bengali', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- Top Navigation & Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
+          <!-- Academic Cap SVG -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Grade 9 Govt Job Prep</h1>
+            <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Week 1</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400">1 Hour/Day Active Study &bull; BCS &amp; Bank Standard</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 self-end sm:self-auto">
+        <button id="exportNotesBtn" class="px-3 py-2 text-xs sm:text-sm font-medium rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          Copy Error Log
+        </button>
+        <button id="resetWeekBtn" class="px-3 py-2 text-xs sm:text-sm font-medium rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Reset Week 1
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+
+    <!-- Top Dashboard: Progress Stats + Built-in 60m Session Timer -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      
+      <!-- Progress Summary Card (7 cols) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">Weekly Progress</span>
+            <span id="completionPercentBadge" class="text-2xl font-bold text-emerald-600">0%</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-semibold text-slate-800 mb-3">Week 1 Foundation Milestones</h2>
+          
+          <!-- Progress Bar -->
+          <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80 mb-5">
+            <div id="overallProgressBar" class="h-full bg-gradient-to-r from-emerald-600 to-emerald-400 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 3 Metric Boxes -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
+            <p class="text-xs text-slate-500 font-medium">Blocks Done</p>
+            <p class="text-lg sm:text-xl font-bold text-slate-800 mt-0.5"><span id="completedTasksCount">0</span> <span class="text-xs font-normal text-slate-400">/ 21</span></p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
+            <p class="text-xs text-slate-500 font-medium">Study Logged</p>
+            <p class="text-lg sm:text-xl font-bold text-slate-800 mt-0.5"><span id="studyHoursLogged">0.0</span> <span class="text-xs font-normal text-slate-400">/ 7.0 hrs</span></p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
+            <p class="text-xs text-slate-500 font-medium">Days Completed</p>
+            <p class="text-lg sm:text-xl font-bold text-slate-800 mt-0.5"><span id="daysCompletedCount">0</span> <span class="text-xs font-normal text-slate-400">/ 7 days</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 40m / 15m / 5m Split Timer Card (5 cols) -->
+      <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-5 sm:p-6 border border-slate-800 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              60-Min Focus Timer
+            </span>
+            <span id="timerPhaseLabel" class="text-xs text-slate-400 font-medium">Core Concept Study</span>
+          </div>
+
+          <!-- Preset Mode Selector Pills -->
+          <div class="grid grid-cols-3 gap-1.5 bg-slate-800/90 p-1 rounded-xl border border-slate-700/70 mb-4">
+            <button data-minutes="40" data-label="Core Concept Study" class="timer-preset-btn py-1.5 px-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow-sm transition cursor-pointer">
+              40m Study
+            </button>
+            <button data-minutes="15" data-label="Timed MCQ / Drill" class="timer-preset-btn py-1.5 px-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer">
+              15m MCQ
+            </button>
+            <button data-minutes="5" data-label="Error Notebook Log" class="timer-preset-btn py-1.5 px-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer">
+              5m Log
+            </button>
+          </div>
+        </div>
+
+        <!-- Digital Clock Display & Controls -->
+        <div class="flex items-center justify-between gap-4 pt-1">
+          <div id="timerDisplay" class="text-4xl sm:text-5xl font-bold tracking-tight tabular-nums text-white font-mono">
+            40:00
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="timerToggleBtn" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition shadow-sm flex items-center gap-1.5 cursor-pointer">
+              <svg id="playIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+              </svg>
+              <span id="timerToggleText">Start</span>
+            </button>
+            <button id="timerResetBtn" title="Reset Timer" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Day Filter Tabs -->
+    <section class="flex items-center justify-between gap-3 flex-wrap">
+      <div id="dayFilterTabs" class="flex items-center gap-1.5 overflow-x-auto pb-1 w-full sm:w-auto">
+        <button data-filter="all" class="filter-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white shadow-sm transition shrink-0 cursor-pointer">
+          All 7 Days
+        </button>
+        <!-- Individual day quick-jump/filter buttons injected by JS -->
+      </div>
+      <p class="text-xs text-slate-500 hidden md:block">
+        Tip: Check off blocks as you finish them. All scores &amp; notes save automatically in your browser.
+      </p>
+    </section>
+
+    <!-- 7-Day Interactive Cards Grid -->
+    <section id="daysContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- Day cards rendered dynamically via JavaScript -->
+    </section>
+
+  </main>
+
+  <!-- Custom Confirmation Modal (Replaces window.confirm) -->
+  <div id="resetModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-slate-200 shadow-xl space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Reset Week 1 Progress?</h3>
+          <p class="text-xs text-slate-500">This will clear all checked boxes, MCQ scores, and error notebook entries for Week 1.</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelResetBtn" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          Cancel
+        </button>
+        <button id="confirmResetBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition cursor-pointer">
+          Yes, Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2.5 text-sm font-medium">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage">Saved!</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-400 border-t border-slate-200/70 mt-8">
+    Grade 9 Govt Job Preparation Routine &bull; 40m Concept + 15m Practice + 5m Error Log &bull; Auto-saved locally
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. WEEK 1 SYLLABUS DATA (Exact Match to Routine)
+    // =========================================================================
+    const WEEK1_PLAN = [
+      {
+        id: 'sunday',
+        day: 'Sunday',
+        shortDay: 'Sun',
+        subject: 'Bangla (Grammar)',
+        badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        mcqTarget: 30,
+        tasks: [
+          {
+            key: 'study',
+            duration: '40m',
+            label: 'Concept Study',
+            text: "Study 'ধ্বনি ও বর্ণ + ণ-ত্ব ও ষ-ত্ব বিধান' (Classification of letters & spelling rules from NCTB Class 9–10 Grammar)"
+          },
+          {
+            key: 'practice',
+            duration: '15m',
+            label: 'MCQ Drill',
+            text: 'Solve 25–30 past BCS & Bank MCQs on ধ্বনি, বর্ণ, ণ-ত্ব ও ষ-ত্ব বিধান'
+          },
+          {
+            key: 'log',
+            duration: '5m',
+            label: 'Error Log',
+            text: 'Log wrong questions & tricky exception words in Error Notebook'
+          }
+        ]
+      },
+      {
+        id: 'monday',
+        day: 'Monday',
+        shortDay: 'Mon',
+        subject: 'English (Grammar & Vocab)',
+        badgeColor: 'bg-sky-50 text-sky-700 border-sky-200',
+        mcqTarget: 30,
+        tasks: [
+          {
+            key: 'study',
+            duration: '40m',
+            label: 'Concept Study',
+            text: "Study 'Parts of Speech & Determiners + 10 Synonyms/Antonyms & 5 Appropriate Prepositions'"
+          },
+          {
+            key: 'practice',
+            duration: '15m',
+            label: 'MCQ Drill',
+            text: 'Solve 25–30 error-correction & fill-in-the-blank MCQs on Parts of Speech & Determiners'
+          },
+          {
+            key: 'log',
+            duration: '5m',
+            label: 'Error Log',
+            text: 'Log grammar mistakes & new vocabulary in Error Notebook'
+          }
+        ]
+      },
+      {
+        id: 'tuesday',
+        day: 'Tuesday',
+        shortDay: 'Tue',
+        subject: 'Math & Mental Ability',
+        badgeColor: 'bg-amber-50 text-amber-700 border-amber-200',
+        mcqTarget: 12,
+        tasks: [
+          {
+            key: 'study',
+            duration: '40m',
+            label: 'Concept Study',
+            text: "Study 'Percentage (শতকরা) & Profit-Loss (লাভ-ক্ষতি)' core formulas & standard problem types"
+          },
+          {
+            key: 'practice',
+            duration: '15m',
+            label: 'Timed Drill',
+            text: 'Solve 10–12 timed math problems strictly without a calculator'
+          },
+          {
+            key: 'log',
+            duration: '5m',
+            label: 'Error Log',
+            text: 'Log tricky shortcuts, formulas & calculation errors in Error Notebook'
+          }
+        ]
+      },
+      {
+        id: 'wednesday',
+        day: 'Wednesday',
+        shortDay: 'Wed',
+        subject: 'Bangladesh Affairs',
+        badgeColor: 'bg-teal-50 text-teal-700 border-teal-200',
+        mcqTarget: 40,
+        tasks: [
+          {
+            key: 'study',
+            duration: '40m',
+            label: 'Concept Study',
+            text: "Study 'Ancient & Medieval Bengal (প্রাচীন জনপদ, পাল, সেন, সুলতানি ও মুঘল আমল)'"
+          },
+          {
+            key: 'practice',
+            duration: '15m',
+            label: 'MCQ Drill',
+            text: 'Solve 30–40 past BCS & Bank MCQs on Ancient & Medieval Bengal'
+          },
+          {
+            key: 'log',
+            duration: '5m',
+            label: 'Error Log',
+            text: 'Log repeated/missed historical dates, rulers & Janapada facts in Error Notebook'
+          }
+        ]
+      },
+      {
+        id: 'thursday',
+        day: 'Thursday',
+        shortDay: 'Thu',
+        subject: 'International Affairs',
+        badgeColor: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        mcqTarget: 30,
+        tasks: [
+          {
+            key: 'study',
+            duration: '40m',
+            label: 'Concept Study',
+            text: "Study 'World Geography, Straits & Borders (মহাদেশ, প্রণালী, সীমারেখা ও বিরোধপূর্ণ অঞ্চল)'"
+          },
+          {
+            key: 'practice',
+            duration: '15m',
+            label: 'MCQ Drill',
+            text: 'Solve 30 past MCQs on Straits/Borders + read 5 current affairs bullets'
+          },
+          {
+            key: 'log',
+            duration: '5m',
+            label: 'Error Log',
+            text: 'Log confused straits, border lines & disputed islands in Error Notebook'
+          }
+        ]
+      },
+      {
+        id: 'friday',
+        day: 'Friday',
+        shortDay: 'Fri',
+        subject: 'Written & Current Affairs',
+        badgeColor: 'bg-purple-50 text-purple-700 border-purple-200',
+        mcqTarget: 10,
+        tasks: [
+          {
+            key: 'study',
+            duration: '40m',
+            label: 'Written Practice',
+            text: "Practice 'Bangla-to-English Translation (1 newspaper editorial paragraph) + Monthly Bangladesh Current Affairs'"
+          },
+          {
+            key: 'practice',
+            duration: '15m',
+            label: 'Review & Refine',
+            text: 'Review vocabulary choices & sentence structure improvements in your translation'
+          },
+          {
+            key: 'log',
+            duration: '5m',
+            label: 'Error Log',
+            text: 'Log 5–8 high-yield editorial vocabulary words & phrases in Error Notebook'
+          }
+        ]
+      },
+      {
+        id: 'saturday',
+        day: 'Saturday',
+        shortDay: 'Sat',
+        subject: 'Revision & Mini-Mock',
+        badgeColor: 'bg-rose-50 text-rose-700 border-rose-200',
+        mcqTarget: 25,
+        tasks: [
+          {
+            key: 'study',
+            duration: '40m',
+            label: 'Error Review',
+            text: 'Error Notebook Review: Re-read & re-solve all Sunday–Thursday mistakes (zero new topics)'
+          },
+          {
+            key: 'practice',
+            duration: '15m',
+            label: 'Mini-Mock Test',
+            text: 'Timed 25-MCQ Mixed Mini-Mock (5 Bangla, 5 English, 5 Math, 5 BD, 5 Int.)'
+          },
+          {
+            key: 'log',
+            duration: '5m',
+            label: 'Weakness Audit',
+            text: 'Score Mini-Mock & note weak areas to focus on next week'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'bd_grade9_week1_tracker_v1';
+
+    function getDefaultState() {
+      const state = {};
+      WEEK1_PLAN.forEach(day => {
+        state[day.id] = {
+          study: false,
+          practice: false,
+          log: false,
+          score: '',
+          notes: ''
+        };
+      });
+      return state;
+    }
+
+    let trackerState = loadState();
+    let activeFilter = 'all';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        // Merge with defaults in case keys are missing
+        const merged = getDefaultState();
+        Object.keys(merged).forEach(dayId => {
+          if (parsed[dayId]) {
+            merged[dayId] = { ...merged[dayId], ...parsed[dayId] };
+          }
+        });
+        return merged;
+      } catch (e) {
+        console.error('Failed to load state from localStorage:', e);
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(trackerState));
+      } catch (e) {
+        console.error('Failed to save state to localStorage:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. UI RENDERING & PROGRESS CALCULATION
+    // =========================================================================
+    function updateDashboardStats() {
+      const totalBlocks = WEEK1_PLAN.length * 3; // 21 blocks
+      let completedBlocks = 0;
+      let totalMinutes = 0;
+      let completedDays = 0;
+
+      WEEK1_PLAN.forEach(day => {
+        const dState = trackerState[day.id];
+        let dayDoneCount = 0;
+        if (dState.study) {
+          completedBlocks++;
+          totalMinutes += 40;
+          dayDoneCount++;
+        }
+        if (dState.practice) {
+          completedBlocks++;
+          totalMinutes += 15;
+          dayDoneCount++;
+        }
+        if (dState.log) {
+          completedBlocks++;
+          totalMinutes += 5;
+          dayDoneCount++;
+        }
+        if (dayDoneCount === 3) {
+          completedDays++;
+        }
+      });
+
+      const percentage = Math.round((completedBlocks / totalBlocks) * 100);
+      const hoursLogged = (totalMinutes / 60).toFixed(1);
+
+      document.getElementById('completionPercentBadge').textContent = `${percentage}%`;
+      document.getElementById('overallProgressBar').style.width = `${percentage}%`;
+      document.getElementById('completedTasksCount').textContent = completedBlocks;
+      document.getElementById('studyHoursLogged').textContent = hoursLogged;
+      document.getElementById('daysCompletedCount').textContent = completedDays;
+    }
+
+    function renderFilterTabs() {
+      const tabsContainer = document.getElementById('dayFilterTabs');
+      // Keep the "All 7 Days" button and rebuild day pills
+      tabsContainer.innerHTML = `
+        <button data-filter="all" class="filter-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition shrink-0 cursor-pointer ${
+          activeFilter === 'all'
+            ? 'bg-slate-900 text-white shadow-sm'
+            : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+        }">
+          All 7 Days
+        </button>
+      `;
+
+      WEEK1_PLAN.forEach(day => {
+        const dState = trackerState[day.id];
+        const isDayComplete = dState.study && dState.practice && dState.log;
+        const isActive = activeFilter === day.id;
+
+        const btn = document.createElement('button');
+        btn.dataset.filter = day.id;
+        btn.className = `filter-tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition shrink-0 flex items-center gap-1.5 cursor-pointer ${
+          isActive
+            ? 'bg-emerald-600 text-white font-semibold shadow-sm'
+            : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+        }`;
+
+        btn.innerHTML = `
+          <span>${day.shortDay}</span>
+          ${
+            isDayComplete
+              ? `<span class="w-2 h-2 rounded-full ${isActive ? 'bg-white' : 'bg-emerald-500'}"></span>`
+              : ''
+          }
+        `;
+        tabsContainer.appendChild(btn);
+      });
+
+      // Attach click listeners
+      document.querySelectorAll('.filter-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          renderFilterTabs();
+          renderDayCards();
+        });
+      });
+    }
+
+    function renderDayCards() {
+      const container = document.getElementById('daysContainer');
+      container.innerHTML = '';
+
+      const filteredDays =
+        activeFilter === 'all'
+          ? WEEK1_PLAN
+          : WEEK1_PLAN.filter(d => d.id === activeFilter);
+
+      // If single day selected, span full width cleanly
+      if (activeFilter !== 'all') {
+        container.className = 'grid grid-cols-1 max-w-3xl mx-auto w-full gap-5';
+      } else {
+        container.className = 'grid grid-cols-1 md:grid-cols-2 gap-5';
+      }
+
+      filteredDays.forEach(day => {
+        const dState = trackerState[day.id];
+        const completedCount = [dState.study, dState.practice, dState.log].filter(Boolean).length;
+        const isAllDone = completedCount === 3;
+
+        const card = document.createElement('article');
+        card.className = `bg-white rounded-2xl border transition-all duration-200 shadow-sm flex flex-col justify-between ${
+          isAllDone
+            ? 'border-emerald-400 ring-1 ring-emerald-400/30'
+            : 'border-slate-200 hover:border-slate-300'
+        }`;
+
+        const tasksHTML = day.tasks
+          .map(task => {
+            const isChecked = dState[task.key];
+            return `
+              <label class="flex items-start gap-3 p-3 rounded-xl border transition cursor-pointer select-none ${
+                isChecked
+                  ? 'bg-emerald-50/60 border-emerald-200/80'
+                  : 'bg-slate-50/70 hover:bg-slate-100/70 border-slate-200/70'
+              }">
+                <input
+                  type="checkbox"
+                  data-day="${day.id}"
+                  data-task="${task.key}"
+                  class="task-checkbox mt-1 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300 cursor-pointer accent-emerald-600"
+                  ${isChecked ? 'checked' : ''}
+                />
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2 mb-0.5 flex-wrap">
+                    <span class="text-xs font-bold px-2 py-0.5 rounded-md ${
+                      isChecked
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-slate-200/80 text-slate-700'
+                    }">${task.duration}</span>
+                    <span class="text-xs font-semibold uppercase tracking-wide ${
+                      isChecked ? 'text-emerald-800' : 'text-slate-500'
+                    }">${task.label}</span>
+                  </div>
+                  <p class="text-sm leading-relaxed ${
+                    isChecked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'
+                  }">
+                    ${task.text}
+                  </p>
+                </div>
+              </label>
+            `;
+          })
+          .join('');
+
+        card.innerHTML = `
+          <div class="p-5 space-y-4">
+            <!-- Card Header -->
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-lg font-bold text-slate-900">${day.day}</h3>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${day.badgeColor}">
+                    ${day.subject}
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${
+                  isAllDone
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                        Done (60m)
+                      </span>`
+                    : `<span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+                        ${completedCount}/3 blocks
+                      </span>`
+                }
+              </div>
+            </div>
+
+            <!-- 3 Daily Time-Block Checkboxes -->
+            <div class="space-y-2.5">
+              ${tasksHTML}
+            </div>
+          </div>
+
+          <!-- Card Footer: MCQ Score + Quick Error Log -->
+          <div class="px-5 py-4 bg-slate-50/90 border-t border-slate-200/80 rounded-b-2xl space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <label for="score-${day.id}" class="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Practice / MCQ Score:
+              </label>
+              <div class="flex items-center gap-1.5">
+                <input
+                  id="score-${day.id}"
+                  type="number"
+                  min="0"
+                  max="100"
+                  placeholder="0"
+                  data-day="${day.id}"
+                  value="${dState.score}"
+                  class="score-input w-16 px-2.5 py-1 text-sm font-semibold text-center bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                />
+                <span class="text-xs font-medium text-slate-500">/ ${day.mcqTarget}</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="notes-${day.id}" class="block text-xs font-semibold text-slate-600 mb-1">
+                Quick Error Log &amp; Tricky Rules (${day.day}):
+              </label>
+              <textarea
+                id="notes-${day.id}"
+                rows="2"
+                data-day="${day.id}"
+                placeholder="Write wrong MCQs, tricky rules, or new vocabulary here..."
+                class="notes-textarea w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 resize-y placeholder:text-slate-400"
+              >${dState.notes}</textarea>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      bindCardEvents();
+    }
+
+    function bindCardEvents() {
+      // Checkbox toggles
+      document.querySelectorAll('.task-checkbox').forEach(cb => {
+        cb.addEventListener('change', e => {
+          const dayId = e.target.dataset.day;
+          const taskKey = e.target.dataset.task;
+          trackerState[dayId][taskKey] = e.target.checked;
+          saveState();
+          updateDashboardStats();
+          renderFilterTabs();
+          renderDayCards();
+        });
+      });
+
+      // Score inputs
+      document.querySelectorAll('.score-input').forEach(input => {
+        input.addEventListener('input', e => {
+          const dayId = e.target.dataset.day;
+          trackerState[dayId].score = e.target.value;
+          saveState();
+        });
+      });
+
+      // Notes textareas
+      document.querySelectorAll('.notes-textarea').forEach(textarea => {
+        textarea.addEventListener('input', e => {
+          const dayId = e.target.dataset.day;
+          trackerState[dayId].notes = e.target.value;
+          saveState();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 4. BUILT-IN COUNTDOWN TIMER (40m / 15m / 5m)
+    // =========================================================================
+    let timerSecondsRemaining = 40 * 60;
+    let selectedPresetSeconds = 40 * 60;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    const timerDisplay = document.getElementById('timerDisplay');
+    const timerToggleBtn = document.getElementById('timerToggleBtn');
+    const timerToggleText = document.getElementById('timerToggleText');
+    const timerResetBtn = document.getElementById('timerResetBtn');
+    const timerPhaseLabel = document.getElementById('timerPhaseLabel');
+    const presetButtons = document.querySelectorAll('.timer-preset-btn');
+
+    function formatTime(totalSecs) {
+      const mins = Math.floor(totalSecs / 60);
+      const secs = totalSecs % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = formatTime(timerSecondsRemaining);
+      if (isTimerRunning) {
+        timerToggleText.textContent = 'Pause';
+        timerToggleBtn.classList.remove('bg-emerald-500', 'hover:bg-emerald-400', 'text-slate-950');
+        timerToggleBtn.classList.add('bg-amber-400', 'hover:bg-amber-300', 'text-slate-950');
+      } else {
+        timerToggleText.textContent = 'Start';
+        timerToggleBtn.classList.remove('bg-amber-400', 'hover:bg-amber-300');
+        timerToggleBtn.classList.add('bg-emerald-500', 'hover:bg-emerald-400', 'text-slate-950');
+      }
+    }
+
+    function playCompletionBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.6);
+      } catch (e) {
+        // Ignore audio errors if blocked
+      }
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      isTimerRunning = false;
+      updateTimerUI();
+    }
+
+    function startTimer() {
+      if (isTimerRunning) return;
+      if (timerSecondsRemaining <= 0) {
+        timerSecondsRemaining = selectedPresetSeconds;
+      }
+      isTimerRunning = true;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        timerSecondsRemaining--;
+        updateTimerUI();
+
+        if (timerSecondsRemaining <= 0) {
+          stopTimer();
+          playCompletionBeep();
+          showToast('Time block complete! Check off your task.');
+        }
+      }, 1000);
+    }
+
+    timerToggleBtn.addEventListener('click', () => {
+      if (isTimerRunning) {
+        stopTimer();
+      } else {
+        startTimer();
+      }
+    });
+
+    timerResetBtn.addEventListener('click', () => {
+      stopTimer();
+      timerSecondsRemaining = selectedPresetSeconds;
+      updateTimerUI();
+    });
+
+    presetButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopTimer();
+        const mins = parseInt(btn.dataset.minutes, 10);
+        selectedPresetSeconds = mins * 60;
+        timerSecondsRemaining = selectedPresetSeconds;
+        timerPhaseLabel.textContent = btn.dataset.label;
+
+        presetButtons.forEach(b => {
+          b.classList.remove('bg-emerald-600', 'text-white', 'font-semibold', 'shadow-sm');
+          b.classList.add('text-slate-300', 'font-medium');
+        });
+        btn.classList.add('bg-emerald-600', 'text-white', 'font-semibold', 'shadow-sm');
+        btn.classList.remove('text-slate-300', 'font-medium');
+
+        updateTimerUI();
+      });
+    });
+
+    // =========================================================================
+    // 5. TOAST, COPY ERROR LOG & RESET MODAL HANDLERS
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastMessage');
+      text.textContent = msg;
+      banner.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // Copy compiled Week 1 Error Log to clipboard
+    document.getElementById('exportNotesBtn').addEventListener('click', () => {
+      let summary = '=== GRADE 9 GOVT JOB PREP — WEEK 1 ERROR LOG ===\n\n';
+      let hasNotes = false;
+
+      WEEK1_PLAN.forEach(day => {
+        const dState = trackerState[day.id];
+        const scoreStr = dState.score !== '' ? ` (Score: ${dState.score}/${day.mcqTarget})` : '';
+        summary += `${day.day} - ${day.subject}${scoreStr}:\n`;
+        if (dState.notes && dState.notes.trim() !== '') {
+          summary += `${dState.notes.trim()}\n\n`;
+          hasNotes = true;
+        } else {
+          summary += `[No notes logged]\n\n`;
+        }
+      });
+
+      if (!hasNotes) {
+        showToast('No notes written yet! Add notes in any day card first.');
+        return;
+      }
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = summary;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Week 1 Error Log copied to clipboard!');
+      } catch (err) {
+        showToast('Could not copy notes.');
+      }
+      document.body.removeChild(tempArea);
+    });
+
+    // Reset Modal
+    const resetModal = document.getElementById('resetModal');
+    document.getElementById('resetWeekBtn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      trackerState = getDefaultState();
+      saveState();
+      updateDashboardStats();
+      renderFilterTabs();
+      renderDayCards();
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      showToast('Week 1 progress has been reset.');
+    });
+
+    // Close modal on backdrop click
+    resetModal.addEventListener('click', e => {
+      if (e.target === resetModal) {
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      }
+    });
+
+    // =========================================================================
+    // 6. INITIALIZE APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateDashboardStats();
+      renderFilterTabs();
+      renderDayCards();
+      updateTimerUI();
+    });
+  </script>
+</body>
+</html>
